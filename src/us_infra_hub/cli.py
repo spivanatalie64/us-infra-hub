@@ -34,6 +34,8 @@ def build_parser() -> argparse.ArgumentParser:
     point.add_argument("coordinates", help="e.g. 47.6589,-117.4250")
 
     sub.add_parser("internet", help="global internet health snapshot")
+
+    sub.add_parser("mcp", help="serve the Model Context Protocol over stdio")
     return parser
 
 
@@ -181,6 +183,11 @@ def main(argv: list[str] | None = None) -> int:
         result = aggregate("point", Query(lat=float(lat_text), lon=float(lon_text)))
     elif args.command == "internet":
         result = aggregate("internet", Query())
+    elif args.command == "mcp":
+        from .mcp import serve_stdio
+
+        serve_stdio()
+        return 0
     elif args.command == "serve":
         HubHandler.cache = Cache()
         server = ThreadingHTTPServer((args.host, args.port), HubHandler)

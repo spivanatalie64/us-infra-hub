@@ -1,7 +1,7 @@
 # Maintainer: Natalie
 
 pkgname=us-infra-hub
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=1
 pkgdesc='Unified gateway over US government and global internet infrastructure APIs'
 url='https://gitlab.acreetionos.org/natalie/us-infra-hub'

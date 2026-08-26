@@ -31,6 +31,27 @@ us-infra-hub internet
 us-infra-hub sources
 ```
 
+## MCP server
+
+The hub speaks the Model Context Protocol over stdio, so coding agents can
+query it as a tool source:
+
+```json
+{
+  "mcp": {
+    "us-infra-hub": {
+      "type": "local",
+      "command": ["us-infra-hub", "mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+Exposed tools: `infra_ip`, `infra_asn`, `infra_point`,
+`infra_internet_health`, `infra_sources`.
+
+
 Every aggregate endpoint accepts `?sources=a,b` to restrict sources,
 `?refresh=1` to bypass cache, and `?timeout=N`.
 
