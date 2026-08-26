@@ -14,7 +14,7 @@ def test_catalog_entries_are_well_formed() -> None:
         assert source.name
         assert source.org
         assert source.tier in {"us-gov", "global-internet"}
-        assert source.base_url.startswith("http")
+        assert source.base_url.startswith(("http", "wss"))
         assert source.docs_url.startswith("http")
         assert source.auth in {
             "none",
@@ -34,4 +34,26 @@ def test_get_source_roundtrip() -> None:
 
 
 def test_catalog_grows_toward_100() -> None:
-    assert len(SOURCES) >= 25
+    assert len(SOURCES) >= 150
+
+
+def test_statuspage_family_uses_shared_platform() -> None:
+    statuspages = [s for s in SOURCES if "Atlassian Statuspage" in s.notes]
+    assert len(statuspages) >= 30
+    for source in statuspages:
+        assert "/api/v2" in source.base_url
+
+
+def test_env_keys_unique_per_source() -> None:
+    seen: dict[str, str] = {}
+    for source in SOURCES:
+        for key in source.env_keys:
+            if key == "DATA_GOV_API_KEY":
+                continue
+            assert key not in seen, f"{key} claimed by {seen[key]} and {source.id}"
+            seen[key] = source.id
+
+
+def test_no_duplicate_base_urls_for_distinct_orgs() -> None:
+    bases = [source.base_url for source in SOURCES]
+    assert len(bases) == len(set(bases)), "duplicate base_url entries"

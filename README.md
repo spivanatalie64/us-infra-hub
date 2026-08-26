@@ -62,9 +62,18 @@ Every aggregate endpoint accepts `?sources=a,b` to restrict sources,
 | `celestrak-gp` | Satellite elements (orbital broadband) | none |
 | `gidb-subsea`, `telegeography-submarine`, `bgptools-api` | subsea cables, routing intel | watch-list / key |
 
-The catalog starts at 28 verified entries and grows toward 100 under strict
-acceptance rules: publicly documented endpoint, stable URL, and terms that
-permit programmatic read access.
+The catalog ships **154 sources** — 60 US government, 94 global internet
+infrastructure — spanning registry data, broadband availability, grid
+operators (CAISO/ERCOT/PJM/ISO-NE/NYISO/MISO), hazards and space weather,
+vulnerability intelligence (CISA KEV, NVD, OSV, MITRE CVE), threat feeds,
+internet measurement networks (RIPE Atlas, M-Lab, OONI, Globalping), cloud
+provider address ranges and the status pages of three dozen major platforms.
+Growth beyond that is governed by acceptance rules: publicly documented
+endpoint, stable URL, and terms permitting programmatic read access.
+
+Thirteen connectors are implemented today; sources sharing a platform (e.g.
+the Atlassian Statuspage family) need only one shared connector to activate
+in bulk.
 
 ## Architecture
 
