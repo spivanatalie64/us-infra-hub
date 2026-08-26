@@ -14,7 +14,7 @@ makedepends=(
   'python-hatchling'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/-/archive/v${pkgver}/${pkgname}-v${pkgver}.tar.gz")
-sha512sums=('7d62c45fbf0d4b2fb4fd20a27df3fecdad04e2d25e3c73f749b98ba614d708cb998007b295134180b484010e26b9457c00edbae2a8776336beffe759ce954d0e')
+sha512sums=('2e59eec65709dc3ce1706d0924377964fbe4d0e71e77f2150e4b8c151c3e54cb7e7360ac830d1fd3c9ad9e7606843ae60b07ad126ee7a9b9b3579c4c36eacc5b')
 
 build() {
   cd ${pkgname}-v${pkgver}
