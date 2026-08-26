@@ -1,0 +1,73 @@
+.TH US-INFRA-HUB 1 "2026-08-25" "us-infra-hub 0.1.0" "User Commands"
+.SH NAME
+us-infra-hub \- unified gateway over US and global internet infrastructure APIs
+.SH SYNOPSIS
+.B us-infra-hub
+.RI < command >\ [ options ]
+.SH DESCRIPTION
+.B us-infra-hub
+federates US government infrastructure APIs (RIR registration via RDAP, FCC
+Broadband Data Collection, National Weather Service, USGS earthquakes, FEMA
+disasters, CISA KEV, NOAA space weather) together with global internet
+infrastructure observatories (RIPEstat, PeeringDB, Cloudflare Radar, IODA,
+AWS/GCP service health) behind a single JSON interface. Sources are queried
+concurrently with per-source timeouts; failures are isolated per source.
+Responses are cached in a local SQLite store for five minutes by default.
+.SH COMMANDS
+.TP
+.BI serve
+Run the HTTP gateway. Options:
+.BI \-\-host\  HOST
+(default 127.0.0.1),
+.BI \-\-port\  PORT
+(default 8477).
+.TP
+.B sources
+List the source catalog, marking which have live connectors.
+.TP
+.BI ip\  ADDRESS
+Aggregate registry, BGP and interconnection data for an IPv4/IPv6 address.
+.TP
+.BI point\  LAT,LON
+Aggregate hazard and broadband-provider data for coordinates; resolves the
+state from the NWS before querying FEMA.
+.TP
+.B internet
+Global internet health snapshot: cloud provider incidents, national outage
+alerts, space weather alerts, newest exploited vulnerabilities.
+.TP
+.B \-\-version
+Print version and exit.
+.SH HTTP API
+.TS
+tab(|);
+l l.
+/health|service status
+/v1/sources|catalog with auth modes and connector status
+/v1/ip/{ip}|IP intelligence aggregate
+/v1/asn/{asn}|AS intelligence aggregate
+/v1/point/{lat},{lon}|location aggregate
+/v1/internet|global health snapshot
+.TE
+.PP
+All aggregate routes accept
+.B ?sources=a,b
+(filter),
+.B ?refresh=1
+(bypass cache) and
+.BI ?timeout= N .
+.SH ENVIRONMENT
+.TP
+.B CF_API_TOKEN
+Enables the Cloudflare Radar connector.
+.TP
+.B SPEEDTEST_FCC_USERNAME / SPEEDTEST_FCC_API_KEY
+Enable FCC Broadband Data Collection lookups.
+.TP
+.B US_INFRA_HUB_CACHE
+Cache directory (default ~/.cache/us-infra-hub).
+.SH EXIT STATUS
+.B 0
+on success,
+.B 2
+on usage error.

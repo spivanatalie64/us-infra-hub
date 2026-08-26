@@ -1,0 +1,4 @@
+[us-infra-hub]
+source = "git"
+git = "https://gitlab.acreetionos.org/natalie/us-infra-hub.git"
+prefix = "v"

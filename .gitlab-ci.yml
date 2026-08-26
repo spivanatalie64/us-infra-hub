@@ -1,0 +1,12 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.13
+  script:
+    - pip install -e '.[dev]'
+    - ruff format --check
+    - ruff check
+    - mypy
+    - pytest
